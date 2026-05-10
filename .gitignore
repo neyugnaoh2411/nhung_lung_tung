@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+.pytest_cache/
+.cache/
+.llm_cache/
+*.log
+gg-key.json
+.DS_Store
