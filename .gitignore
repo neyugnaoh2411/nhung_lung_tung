@@ -10,3 +10,5 @@ venv/
 *.log
 gg-key.json
 .DS_Store
+.myenv/
+myenv/
