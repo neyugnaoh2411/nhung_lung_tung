@@ -1,6 +1,3 @@
-"""
-QUY TRÌNH KIỂM TRA CHẤT LƯỢNG BAO BÌ (PHIÊN BẢN CẢI TIẾN OCR)
-"""
 import os
 import sys
 
@@ -8,9 +5,9 @@ import sys
 from crop_image import get_reference_and_test_images
 from compare_label import generate_inspection_report
 
-def run_complete_pipeline(pdf_path=None, test_image_path=None, language='en'):
+def run_complete_pipeline(pdf_path=None, test_image_path=None):
     print("="*60)
-    print("HỆ THỐNG QC BAO BÌ TỰ ĐỘNG - PHIÊN BẢN V3")
+    print("HỆ THỐNG QC BAO BÌ TỰ ĐỘNG - PHIÊN BẢN CV")
     print("="*60)
     
     # BƯỚC 1: Đọc file, chuyển PDF và Cắt khớp mẫu (Sử dụng crop_image.py)
@@ -21,12 +18,12 @@ def run_complete_pipeline(pdf_path=None, test_image_path=None, language='en'):
         print("Lỗi: Không thể thực hiện cắt khớp mẫu.")
         return None
     
-    # BƯỚC 2: So sánh, Gộp khối và Lọc lỗi bằng AI (Sử dụng compare_label.py)
-    print("\n[BƯỚC 2/2] ĐANG SO SÁNH VÀ LỌC LỖI BẰNG PADDLE OCR...")
+    # BƯỚC 2: So sánh, Gộp khối và Lọc lỗi bằng Computer Vision (Sử dụng compare_label.py)
+    print("\n[BƯỚC 2/2] ĐANG SO SÁNH VÀ TÌM ĐIỂM KHÁC BIỆT...")
+    # Đã xóa tham số 'language' ở đây
     overlay_path, errors = generate_inspection_report(
         ref_cropped, 
-        test_cropped, 
-        language=language
+        test_cropped
     )
     
     if not overlay_path:
@@ -43,12 +40,11 @@ def run_complete_pipeline(pdf_path=None, test_image_path=None, language='en'):
     return overlay_path
 
 def main():
-    # Hỗ trợ chạy từ dòng lệnh: python pipeline.py <file_ref> <file_test> <lang>
+    # Hỗ trợ chạy từ dòng lệnh: python pipeline.py <file_ref> <file_test>
     ref = sys.argv[1] if len(sys.argv) > 1 else None
     test = sys.argv[2] if len(sys.argv) > 2 else None
-    lang = sys.argv[3] if len(sys.argv) > 3 else 'en'
     
-    run_complete_pipeline(ref, test, lang)
+    run_complete_pipeline(ref, test)
 
 if __name__ == "__main__":
     main()
